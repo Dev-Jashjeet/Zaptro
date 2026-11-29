@@ -8,7 +8,7 @@ import { CgClose } from "react-icons/cg";
 import { useSelector } from "react-redux";
 import type { RootState } from "../store/store";
 
-const NavBar = ({location, getLocation, locationButtonLoader, openDropdown, setOpenDropdown}: {location: setResponseType, getLocation: any, locationButtonLoader: boolean, openDropdown: boolean, setOpenDropdown: Function}) => {
+const NavBar = ({location, getLocation, locationButtonLoader, openDropdown, setOpenDropdown}: {location: setResponseType|null, getLocation: any, locationButtonLoader: boolean, openDropdown: boolean, setOpenDropdown: Function}) => {
 
     const cartSelector = useSelector((state: RootState) => state.cart.items);
 
