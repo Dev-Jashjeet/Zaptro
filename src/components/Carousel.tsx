@@ -2,16 +2,20 @@ import { useContext, useEffect } from "react";
 import { DataContext } from "../context/DataProvider";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+// import Slider from "react-slick";
 import SliderImport from "react-slick";
 import type { dataArray } from "../types/apiResponseType";
 import Category from "./Category";
 import CarouselSkeleton from "../skeleton/CarouselSkeleton";
 import { useNavigate } from "react-router-dom";
-const Slider = SliderImport.default ?? SliderImport;
+const Slider = (SliderImport as any).default ?? SliderImport;
 
 function Carousel() {
     const navigate = useNavigate();
-    const {data, fetchAllProducts} = useContext(DataContext);
+    const context = useContext(DataContext);
+    if (!context) 
+        throw new Error("DataContext must be used within its Provider");
+    const {data, fetchAllProducts}: {data: dataArray[], fetchAllProducts: Function} = context;
     
     // Function to invoke all product data
     useEffect((): void => {
