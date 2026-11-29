@@ -4,7 +4,7 @@ import type { dataArray } from '../types/apiResponseType';
 import { useNavigate } from 'react-router-dom';
 
 const Category = () => {
-  const {data, fetchAllProducts}: {data: dataArray[], fetchAllProducts: Function} = useContext(DataContext);
+  const {data, fetchAllProducts}: {data: dataArray[], fetchAllProducts: Function} = useContext(DataContext)!;
   const navigate = useNavigate();
   useEffect((): void => {
     fetchAllProducts();
