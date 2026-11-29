@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-const Breadcrums = ({title}) => {
+const Breadcrums = ({title}: {title: string}) => {
     const navigate = useNavigate();
   return (
     <div className="max-w-6xl mx-auto my-10">
