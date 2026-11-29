@@ -2,8 +2,8 @@ import React, { useContext } from 'react'
 import { DataContext } from '../context/DataProvider';
 import type { dataArray } from '../types/apiResponseType';
 
-const FilterSection = ({setSearch, search, setCategory}: {setSearch: Function, search: string, setCategory: Function}) => {
-    const {data}: {data: dataArray[]} = useContext(DataContext);
+const FilterSection = ({search, setSearch, setCategory}: {setSearch: Function, search: string, setCategory: Function}) => {
+    const {data}: {data: dataArray[]} = useContext(DataContext)!;
 
     // Function to get Category of all items
     const getUniqueCategories = (data: dataArray[]): string[] => {
@@ -37,4 +37,4 @@ const FilterSection = ({setSearch, search, setCategory}: {setSearch: Function, s
   )
 }
 
-export default FilterSection
+export default FilterSection;
